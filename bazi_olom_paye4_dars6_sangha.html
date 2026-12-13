@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#5b4bdb">
+<title>ماجراجویی در سرزمین سنگ‌ها | پایه چهارم</title>
+<style>
+:root{--ink:#24304a;--purple:#6454df;--pink:#ff6fae;--yellow:#ffd65a;--mint:#62d8bd;--paper:#fffdf7}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:Tahoma,"Arial",sans-serif;color:var(--ink);background:linear-gradient(135deg,#d9f7ff,#f8e4ff 48%,#fff0c8);padding:16px}
+.wrap{max-width:820px;margin:auto}.panel{background:rgba(255,255,255,.94);border:4px solid white;border-radius:28px;box-shadow:0 12px 35px #493b8b22;padding:clamp(18px,4vw,34px);position:relative;overflow:hidden}
+.hero{text-align:center;background:linear-gradient(135deg,#6b5ce7,#8b5bd9 55%,#f16ca9);color:white;border-radius:23px;padding:24px 14px;margin-bottom:20px}
+.hero .rocks{font-size:42px;letter-spacing:8px}.hero h1{font-size:clamp(24px,5vw,36px);margin:8px 0}.hero p{margin:6px 0;font-weight:bold}
+h2{font-size:22px;margin:12px 0;color:#5143bd}.sub{color:#65708a;line-height:1.9}
+label{display:block;font-weight:bold;margin:14px 0 7px}
+input{width:100%;padding:14px;border:2px solid #dcd9f5;border-radius:14px;font:inherit;font-size:16px;background:#fff}
+input:focus{outline:3px solid #dcd6ff}
+button{border:0;border-radius:16px;padding:14px 20px;font:inherit;font-weight:bold;font-size:16px;cursor:pointer;transition:.15s}
+button:active{transform:scale(.98)}button:disabled{opacity:.55;cursor:not-allowed}
+.primary{background:linear-gradient(100deg,#6253df,#9060e9);color:white;box-shadow:0 5px 0 #4939b6}
+.secondary{background:#e9e6ff;color:#4f42bd}.share{background:#16a889;color:white}
+.startbtn{width:100%;margin-top:22px;font-size:19px}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.rule{background:#f5f3ff;border-radius:15px;padding:12px;text-align:center;line-height:1.8}
+.rule b{display:block;color:#5546c7}
+.hidden{display:none!important}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pill{background:#f0edff;color:#5546c7;border-radius:30px;padding:9px 13px;font-weight:bold}
+.timerbox{height:12px;background:#eeeafc;border-radius:20px;overflow:hidden;margin:12px 0 18px}
+.timerfill{height:100%;width:100%;background:linear-gradient(90deg,#4ac9a7,#ffd65a);transition:width 1s linear}
+.question{font-size:clamp(19px,4vw,24px);line-height:1.9;font-weight:bold;margin:14px 0 20px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{background:#f5f7ff;border:2px solid #e2e5f4;color:#293451;text-align:right;min-height:66px;line-height:1.7}
+.answer:hover{border-color:#9b8cf0;background:#f0edff}
+.answer.correct{background:#dff9ef;border-color:#42c69a;color:#12664b}
+.answer.wrong{background:#ffe5ec;border-color:#f17b9a;color:#9d2448}
+.feedback{margin-top:16px;padding:15px;border-radius:16px;line-height:1.9;font-weight:bold}
+.good{background:#e0faef;color:#11684b}.bad{background:#fff0d9;color:#875514}
+.next{width:100%;margin-top:15px}
+.progress{height:9px;background:#eeeafc;border-radius:20px;overflow:hidden;flex:1;min-width:100px}
+.progress>div{height:100%;background:linear-gradient(90deg,#ff80b5,#7664e9);width:0}
+.end-score{font-size:54px;font-weight:900;color:#5d4bd0;text-align:center;margin:10px}
+.resultline{padding:12px;border-radius:13px;background:#f6f4ff;margin:8px 0;line-height:1.8}
+footer{text-align:center;color:#6b6d84;font-size:12px;margin:16px 0 4px}
+@media(max-width:540px){body{padding:9px}.answers{grid-template-columns:1fr}.hero{padding:18px 10px}.rules{grid-template-columns:1fr 1fr}.panel{border-radius:22px;padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="panel" id="welcome">
+  <div class="hero">
+    <div class="rocks">🪨 💎 ⛰️</div>
+    <h1>ماجراجویی در سرزمین سنگ‌ها</h1>
+    <p>بازی دانشی و چالشی علوم</p>
+    <p>پایه چهارم | درس ششم</p>
+    <p>طراح: فروزان شاه اویسی</p>
+  </div>
+  <h2>🎒 آماده‌ای کاوشگر؟</h2>
+  <p class="sub">نامت را بنویس، وارد سرزمین سنگ‌ها شو و با پاسخ دادن به ۲۰ پرسش، نشان کاوشگر دانا را به دست بیاور!</p>
+  <label for="student">نام</label><input id="student" autocomplete="given-name" placeholder="نام دانش‌آموز">
+  <label for="family">نام خانوادگی</label><input id="family" autocomplete="family-name" placeholder="نام خانوادگی">
+  <label for="className">نام کلاس</label><input id="className" placeholder="مثلاً چهارم سعادت">
+  <div class="rules">
+    <div class="rule">🌱 <b>مرحله اول</b>۱۰ سؤال معمولی<br>۳۰ ثانیه برای هر سؤال</div>
+    <div class="rule">🔥 <b>مرحله دوم</b>۱۰ سؤال چالشی<br>۵۸ ثانیه برای هر سؤال</div>
+  </div>
+  <button class="primary startbtn" id="start">شروع ماجراجویی 🚀</button>
+</section>
+
+<section class="panel hidden" id="game">
+  <div class="topline">
+    <span class="pill" id="stage">مرحله اول</span>
+    <span class="pill" id="counter">سؤال ۱ از ۲۰</span>
+    <span class="pill" id="clock">⏱ ۳۰ ثانیه</span>
+  </div>
+  <div class="topline"><span class="sub" id="stageName">کاوشگر تازه‌کار</span><div class="progress"><div id="progressBar"></div></div></div>
+  <div class="timerbox"><div class="timerfill" id="timerFill"></div></div>
+  <div class="question" id="question"></div>
+  <div class="answers" id="answers"></div>
+  <div id="feedback" class="hidden"></div>
+  <button class="primary next hidden" id="next">سؤال بعدی ←</button>
+</section>
+
+<section class="panel hidden" id="finish">
+  <div class="hero"><div class="rocks">🏆 💎 🪨</div><h1>پایان ماجراجویی!</h1><p>به سرزمین سنگ‌ها سفر کردی؛ آفرین!</p></div>
+  <div class="end-score" id="score">۰ از ۲۰</div>
+  <p class="sub" style="text-align:center" id="praise"></p>
+  <div class="resultline" id="studentResult"></div>
+  <div class="resultline" id="detailResult"></div>
+  <button class="share" id="send" style="width:100%;margin-top:10px">📨 ارسال نتیجه برای معلم</button>
+  <p class="sub" id="sendHint">با انتخاب این دکمه، متن نتیجه برای اشتراک‌گذاری آماده می‌شود. در صورت نمایش فهرست برنامه‌ها، بله را انتخاب کن.</p>
+  <button class="secondary" id="again" style="width:100%;margin-top:10px">🔄 بازی دوباره</button>
+</section>
+<footer>پایه چهارم • علوم • درس ششم: سنگ‌ها</footer>
+</div>
+<script>
+const questions = [
+{q:"سنگ‌ها از نظر کدام ویژگی‌ها می‌توانند با هم تفاوت داشته باشند؟",a:["رنگ، شکل، اندازه و سختی","فقط وزن","فقط بوی آن‌ها","فقط دمای آن‌ها"],c:0},
+{q:"اگر روی دو سنگ با سکه خط بیفتد و روی یکی خط نیفتد، این آزمایش چه چیزی را نشان می‌دهد؟",a:["رنگ سنگ‌ها","میزان سختی سنگ‌ها","سن سنگ‌ها","اندازه سنگ‌ها"],c:1},
+{q:"در مسیر رودخانه، سنگ‌ها بر اثر برخورد با یکدیگر چه تغییری می‌کنند؟",a:["تیزتر و بزرگ‌تر می‌شوند","ناپدید می‌شوند","صاف‌تر، گردتر و کوچک‌تر می‌شوند","به فلز تبدیل می‌شوند"],c:2},
+{q:"سنگ‌ها بر اساس نحوه تشکیل به چند دسته تقسیم می‌شوند؟",a:["دو دسته","سه دسته","چهار دسته","پنج دسته"],c:1},
+{q:"کدام گزینه سه گروه اصلی سنگ‌ها را درست نام می‌برد؟",a:["آهنی، مسی، شیشه‌ای","سخت، نرم، شکننده","روسبی، آذرین، دگرگونی","سبک، سنگین، رنگی"],c:2},
+{q:"سنگ‌های رسوبی چگونه تشکیل می‌شوند؟",a:["از سرد شدن مواد مذاب","از فشرده و سخت شدن لایه‌های رسوب","از ذوب شدن فلزها","از خشک شدن چوب"],c:1},
+{q:"کدام ویژگی درباره سنگ‌های رسوبی درست است؟",a:["همیشه بلورهای درشت دارند","لایه‌لایه‌اند و ممکن است فسیل داشته باشند","فقط در آتشفشان تشکیل می‌شوند","همیشه از یک ماده ساخته شده‌اند"],c:1},
+{q:"سنگ‌های آذرین چگونه به وجود می‌آیند؟",a:["با سرد و منجمد شدن مواد مذاب","با خرد شدن شیشه","با فشرده شدن برگ‌ها","با تبخیر آب دریا"],c:0},
+{q:"کدام گزینه نمونه‌ای از سنگ آذرین است؟",a:["سنگ آهک","ماسه‌سنگ","گرانیت","سنگ مرمر"],c:2},
+{q:"سنگ مرمر در کدام گروه قرار می‌گیرد؟",a:["رسوبی","آذرین","دگرگونی","فلزی"],c:2},
+{q:"سنگ‌ها در مسیر رودخانه به هم برخورد می‌کنند و لبه‌های تیز آن‌ها ساییده می‌شود. نتیجه این فرایند چیست؟",a:["سنگ‌ها گردتر و صاف‌تر می‌شوند","سنگ‌ها به بلور تبدیل می‌شوند","سنگ‌ها حتماً ذوب می‌شوند","سنگ‌ها بزرگ‌تر می‌شوند"],c:0},
+{q:"دو سنگ را با سکه آزمایش می‌کنیم: سکه روی سنگ الف خط می‌اندازد، اما روی سنگ ب خط نمی‌اندازد. کدام نتیجه درست‌تر است؟",a:["سنگ الف سخت‌تر است","سنگ ب سخت‌تر است","هر دو به یک اندازه سخت‌اند","از این آزمایش هیچ چیز نمی‌فهمیم"],c:1},
+{q:"سنگی دارای لایه‌های روی هم قرارگرفته است و در آن فسیل دیده می‌شود. این سنگ به احتمال زیاد چه نوعی است؟",a:["آذرین","دگرگونی","رسوبی","فلزی"],c:2},
+{q:"مواد مذاب پس از ورود به دریا سرد و سخت می‌شوند. بر اساس درس، چه نوع سنگی تشکیل می‌شود؟",a:["رسوبی","آذرین","دگرگونی","ماسه‌سنگ"],c:1},
+{q:"سنگی قدیمی در اعماق زمین، زیر گرما و فشار زیاد، سخت‌تر و شکل و ظاهرش متفاوت شده است. این سنگ چه نوعی است؟",a:["رسوبی","آذرین","دگرگونی","ماسه"],c:2},
+{q:"کدام گزینه درباره سنگ‌های دگرگونی درست است؟",a:["فقط از سرد شدن گدازه تشکیل می‌شوند","بر اثر گرما و فشار، سنگ قبلی تغییر می‌کند","همیشه فسیل فراوان دارند","فقط در بستر رودخانه تشکیل می‌شوند"],c:1},
+{q:"در ساخت دیوارهای یک منطقه خشک، چرا ممکن است از سنگ‌های خشت‌مانند و مقاوم استفاده شود؟",a:["چون در برابر باران، فرسایش و ضربه مقاوم‌اند","چون همیشه نرم و شکننده‌اند","چون در آب حل می‌شوند","چون از پلاستیک ساخته شده‌اند"],c:0},
+{q:"برای ساخت شیشه پنجره و ظرف‌های شیشه‌ای، در متن درس از کدام سنگ نام برده شده است؟",a:["سنگ آهن","سنگ سیلیس","سنگ مرمر","سنگ گچ"],c:1},
+{q:"سنگ آهن را در کوره‌های بسیار داغ قرار می‌دهند. هدف اصلی این کار چیست؟",a:["تبدیل آن به سنگ رسوبی","جدا کردن آهن از سنگ","تبدیل آهن به شیشه","ساخت فسیل"],c:1},
+{q:"کدام کار به محافظت از منابع طبیعی و زیستگاه جانوران کمک می‌کند؟",a:["رها کردن زباله در طبیعت","جابه‌جا کردن سنگ‌ها بدون دلیل","آسیب زدن به تنه درختان","روشن نکردن آتش در جنگل و چمنزار"],c:3}
+];
+let index=0, score=0, right=0, wrong=0, skipped=0, timeLeft=30, timer=null, locked=false;
+let student="", family="", className="", results=[];
+const $=id=>document.getElementById(id);
+function show(id){["welcome","game","finish"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function startGame(){
+ student=$("student").value.trim(); family=$("family").value.trim(); className=$("className").value.trim();
+ if(!student||!family||!className){alert("لطفاً نام، نام خانوادگی و نام کلاس را کامل وارد کن.");return}
+ index=0;score=0;right=0;wrong=0;skipped=0;results=[];show("game");render();
+}
+function render(){
+ locked=false;
+ const q=questions[index], challenge=index>=10, duration=challenge?58:30;
+ timeLeft=duration;
+ $("stage").textContent=challenge?"🔥 مرحله دوم: چالشی":"🌱 مرحله اول: معمولی";
+ $("stageName").textContent=challenge?"کاوشگر حرفه‌ای":"کاوشگر تازه‌کار";
+ $("counter").textContent=`سؤال ${index+1} از ۲۰`;
+ $("clock").textContent=`⏱ ${timeLeft} ثانیه`;
+ $("progressBar").style.width=((index)/20*100)+"%";
+ $("question").textContent=q.q;
+ $("answers").innerHTML="";
+ $("feedback").className="hidden";$("feedback").textContent="";
+ $("next").classList.add("hidden");
+ q.a.forEach((answer,i)=>{
+   const b=document.createElement("button");b.className="answer";
+   b.textContent=["الف) ","ب) ","ج) ","د) "][i]+answer;
+   b.onclick=()=>choose(i,false);$("answers").appendChild(b);
+ });
+ updateTimer(duration);
+ clearInterval(timer);
+ timer=setInterval(()=>{
+   timeLeft--; $("clock").textContent=`⏱ ${timeLeft} ثانیه`;
+   $("timerFill").style.width=(timeLeft/duration*100)+"%";
+   if(timeLeft<=0){clearInterval(timer);choose(-1,true)}
+ },1000);
+}
+function updateTimer(duration){$("timerFill").style.width="100%";$("timerFill").dataset.duration=duration}
+function choose(choice,timeout){
+ if(locked)return;locked=true;clearInterval(timer);
+ const q=questions[index],buttons=[...$("answers").children],correct=choice===q.c;
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});
+ if(correct){score++;right++;$("feedback").className="feedback good";$("feedback").textContent="🌟 آفرین! پاسخ درست است. یک امتیاز درخشان گرفتی!"}
+ else{if(timeout)skipped++;else wrong++;$("feedback").className="feedback bad";$("feedback").textContent=(timeout?"⏰ زمان تمام شد! ":"اشکالی ندارد، تلاش خوبی بود. ")+"پاسخ درست: "+["الف","ب","ج","د"][q.c]+") "+q.a[q.c]}
+ results.push({number:index+1,correct});
+ $("next").textContent=index===19?"دیدن نتیجه نهایی 🏆":"رفتن به سؤال بعدی ←";
+ $("next").classList.remove("hidden");
+ $("progressBar").style.width=((index+1)/20*100)+"%";
+}
+function next(){
+ index++;if(index>=20){finish();return}render();
+}
+function finish(){
+ clearInterval(timer);show("finish");
+ $("score").textContent=`${score} از ۲۰`;
+ $("praise").textContent=score>=18?"🏆 فوق‌العاده بود! تو یک کاوشگر دانای سنگ‌ها هستی.":score>=14?"👏 بسیار خوب! دانش تو درباره سنگ‌ها قابل تحسین است.":score>=10?"🌟 خوب پیش رفتی؛ با مرور درس می‌توانی بهتر هم بشوی.":"💪 تلاش ارزشمندی بود؛ با مرور درس دوباره امتحان کن.";
+ $("studentResult").textContent=`دانش‌آموز: ${student} ${family} | کلاس: ${className}`;
+ $("detailResult").textContent=`پاسخ درست: ${right} | پاسخ نادرست: ${wrong} | بدون پاسخ (اتمام زمان): ${skipped}`;
+}
+function reportText(){return `نتیجه بازی علوم پایه چهارم - درس ششم: سنگ‌ها\nطراح: فروزان شاه اویسی\nنام و نام خانوادگی: ${student} ${family}\nکلاس: ${className}\nامتیاز: ${score} از ۲۰\nپاسخ درست: ${right}\nپاسخ نادرست: ${wrong}\nبدون پاسخ: ${skipped}`;}
+async function sendResult(){
+ const text=reportText();
+ try{
+   if(navigator.share){await navigator.share({title:"نتیجه بازی علوم پایه چهارم",text});$("sendHint").textContent="پنجره اشتراک‌گذاری باز شد؛ بله یا گفت‌وگوی معلم را انتخاب کن."}
+   else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);$("sendHint").textContent="متن نتیجه کپی شد. آن را در گفت‌وگوی معلم در بله جای‌گذاری و ارسال کن."}
+   else{window.prompt("متن نتیجه را کپی کن و برای معلم در بله بفرست:",text)}
+ }catch(e){$("sendHint").textContent="اشتراک‌گذاری انجام نشد. می‌توانی متن زیر را کپی کنی:\n"+text;window.prompt("متن نتیجه:",text)}
+}
+$("start").onclick=startGame;$("next").onclick=next;$("send").onclick=sendResult;
+$("again").onclick=()=>{show("welcome");$("student").value=student;$("family").value=family;$("className").value=className};
+</script>
+</body></html>
